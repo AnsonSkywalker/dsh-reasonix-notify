@@ -186,6 +186,19 @@ export function clip(text, limit = MAX_BODY_CHARS) {
 }
 
 /**
+ * Format the project label line of a toast. A bare folder name reads like a
+ * stray fragment, so it is always introduced by its kind.
+ * @param {string | undefined} text - The workspace folder name.
+ * @param {'zh' | 'en'} locale
+ * @returns {string}
+ */
+export function formatContext(text, locale) {
+  const label = clip(text, 80)
+  if (label === '') return ''
+  return `${locale === 'zh' ? '项目：' : 'Project: '}${label}`
+}
+
+/**
  * The plan's first markdown heading, matching how plan mode titles its card.
  * @param {unknown} plan - Plan markdown.
  * @returns {string | undefined}
@@ -249,7 +262,7 @@ export function notificationFor(request, locale, context) {
     return {
       title: copy.plan,
       body: label === '' ? 'Plan' : label,
-      context: clip(context, 80),
+      context: formatContext(context, locale),
       tag: 'dsh-plan',
     }
   }
@@ -261,7 +274,7 @@ export function notificationFor(request, locale, context) {
   return {
     title: copy.question,
     body: header === '' ? text : `${header}：${clip(text, MAX_BODY_CHARS - 26)}`,
-    context: clip(context, 80),
+    context: formatContext(context, locale),
     tag: 'dsh-question',
   }
 }
@@ -556,7 +569,7 @@ export function approvalNotificationFor(request, locale, context) {
   return {
     title: copy.approval,
     body,
-    context: clip(context, 80),
+    context: formatContext(context, locale),
     tag: 'dsh-approval',
   }
 }
@@ -576,7 +589,7 @@ export function approvalNotificationFor(request, locale, context) {
 export function turnNotificationFor(reason, locale, context) {
   const copy = MESSAGES[locale] ?? MESSAGES.en
   const kind = typeof reason?.kind === 'string' ? reason.kind : ''
-  const common = { context: clip(context, 80), tag: 'dsh-turn' }
+  const common = { context: formatContext(context, locale), tag: 'dsh-turn' }
   if (kind === 'completed') {
     return { kind: 'done', title: copy.turnDone, body: '', ...common }
   }

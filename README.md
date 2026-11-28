@@ -70,8 +70,9 @@ that is the model saying the answer is required before proceeding.
 | A turn failed | `session/event` → `turn/end`, `kind: 'error'` | `turnFailed` | 这一轮失败了 / the model-facing error |
 
 The second line under the title names the project folder (the session's working
-directory), and each kind is a separate toast tag, so a repeated reminder
-replaces the previous one of that kind instead of stacking.
+directory), introduced by `项目：` in Chinese or `Project: ` in English, and
+each kind is a separate toast tag, so a repeated reminder replaces the previous
+one of that kind instead of stacking.
 
 A turn the user cancelled or a fork superseded is not reported: the user caused
 it, so it carries no news.

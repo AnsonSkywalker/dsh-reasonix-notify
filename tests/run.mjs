@@ -4,7 +4,7 @@ import assert from 'node:assert/strict'
 import { spawn } from 'node:child_process'
 import { fileURLToPath } from 'node:url'
 import {
-  approvalNotificationFor, clip, firstHeading, isPlanReview, notificationFor,
+  approvalNotificationFor, clip, firstHeading, formatContext, isPlanReview, notificationFor,
   resolveConfig, resolveLocale, turnNotificationFor,
 } from '../index.js'
 
@@ -78,7 +78,7 @@ check('a plan review notification carries the plan heading', () => {
   }, 'zh', 'sample-project')
   assert.equal(notification.title, '计划已生成，等你确认')
   assert.equal(notification.body, 'Ship the notifier')
-  assert.equal(notification.context, 'sample-project')
+  assert.equal(notification.context, '项目：sample-project')
   assert.equal(notification.tag, 'dsh-plan')
 })
 
@@ -108,6 +108,7 @@ check('an escalation approval quotes the panel wording in the reader language', 
   }, 'zh', 'sample-project')
   assert.equal(notification.title, '有操作在等你批准')
   assert.equal(notification.body, 'pwsh：允许本次操作使用 danger-full-access 权限？')
+  assert.equal(notification.context, '项目：sample-project')
   assert.equal(notification.tag, 'dsh-approval')
 })
 
@@ -131,7 +132,7 @@ check('a completed turn reports its own title and no body', () => {
   assert.equal(notification.kind, 'done')
   assert.equal(notification.title, '这一轮结束了')
   assert.equal(notification.body, '')
-  assert.equal(notification.context, 'sample-project')
+  assert.equal(notification.context, '项目：sample-project')
 })
 
 check('a failed turn carries the model-facing error', () => {
@@ -147,6 +148,13 @@ check('a user-caused turn end reports nothing', () => {
   for (const kind of ['aborted', 'interrupted', 'forked']) {
     assert.equal(turnNotificationFor({ kind }, 'en'), undefined, kind)
   }
+})
+
+check('the project line is labelled and stays empty without a folder', () => {
+  assert.equal(formatContext('sample-project', 'zh'), '项目：sample-project')
+  assert.equal(formatContext('sample-project', 'en'), 'Project: sample-project')
+  assert.equal(formatContext(undefined, 'zh'), '')
+  assert.equal(formatContext('   ', 'en'), '')
 })
 
 if (process.argv.includes('--send')) {
