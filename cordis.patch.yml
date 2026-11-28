@@ -1,0 +1,32 @@
+# Insert the Host half that bounds question waits and watches the moments a turn
+# waits on you. The plugin is a bundle, not a preset row: it observes the
+# profile-wide `user-questions/request` and `approval/request` waterfalls plus the
+# `session/event` feed, and shadows `ask_user_question` per agent through
+# `agent.ctx`, so one row governs every agent preset.
+- insert:
+    - id: reasonix-notify
+      name: dsh-reasonix-notify
+      config:
+        # ── question timeout ────────────────────────────────────────────────
+        # How long a question may hold a turn before it is skipped. 0 keeps the
+        # shipped behavior: the question waits as long as it takes. Otherwise
+        # 10–86400 seconds. On expiry the model is told nobody answered, that
+        # this is not permission, and to continue on its own stated assumptions;
+        # the question itself stays answerable for you in the Web card.
+        askTimeoutSeconds: 300
+
+        # ── reminders ───────────────────────────────────────────────────────
+        # The four occasions, each with its own switch (Reasonix's
+        # notifications.ask_request / approval_request / turn_done).
+        questions: true
+        planReview: true
+        approvals: true
+        turnDone: true
+        turnFailed: true
+        # A short chime with the toast, as Reasonix's `notifications.sound` did.
+        sound: true
+        # Clicking the toast focuses the running Desktop window.
+        activate: true
+        # Append one line per decision to %TEMP%\dsh-reasonix-notify\trace.log
+        # while diagnosing why a reminder did or did not appear.
+        trace: true

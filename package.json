@@ -1,0 +1,41 @@
+{
+  "name": "dsh-reasonix-notify",
+  "version": "0.3.0",
+  "private": true,
+  "description": "Reasonix-style question timeout and Windows 11 reminders: skip an unanswered question after a deadline, and notify when a turn waits on you or ends.",
+  "type": "module",
+  "exports": {
+    ".": "./index.js",
+    "./notify.ps1": "./notify.ps1",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "notify.ps1",
+    "cordis.patch.yml",
+    "locale",
+    "icon.svg",
+    "README.md",
+    "LICENSE"
+  ],
+  "icon": "./icon.svg",
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "deepseek-harness",
+    "notification",
+    "toast",
+    "plan-mode",
+    "ask-user"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "scripts": {
+    "test": "node tests/run.mjs && node tests/ask-timeout.mjs"
+  },
+  "license": "MIT"
+}

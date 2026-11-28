@@ -1,0 +1,34 @@
+# Runtime and local artifacts
+node_modules/
+*.log
+*.bak
+*.tgz
+.env
+.env.*
+!/.env.example
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+coverage/
+.tmp/
+tmp/
+
+# Local DSH runtime data and credentials
+.dsh/
+.credentials*
+.dshw-*.json
+.dshw-*/
+*.session.json
+cordis.patch.local.yml
+
+# AI/tool guidance and transcripts: never publish these
+.reasonix/
+.agents/
+AGENTS.md
+CLAUDE.md
+handoff*.md
+skills/
+prompts/
+sessions/
+transcripts/

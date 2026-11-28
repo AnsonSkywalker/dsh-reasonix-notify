@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Reasonix reminders",
+    "description": "Two things for the moments a turn waits on you. First, a question timeout: by default a question waits as long as it takes, but set askTimeoutSeconds and an unanswered question is skipped after that long — the model is told nobody answered, that this is not permission, and to continue on its own stated assumptions, while the question stays answerable for you. Second, Windows 11 notifications for four occasions: the model asks a question, plan mode presents a plan, an operation waits for approval, and a turn finishes or fails. The notification observers never answer or delay anything. Each occasion has its own switch and the chime can be muted. The timeout works everywhere; notifications need Windows."
+  }
+}

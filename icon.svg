@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 36 36" role="img" aria-label="Reasonix reminders">
+  <path d="M18 7.4c-4.1 0-6.9 3-6.9 6.9v4.1l-1.9 2.6c-.5.7 0 1.7.9 1.7h15.8c.9 0 1.4-1 .9-1.7l-1.9-2.6v-4.1c0-3.9-2.8-6.9-6.9-6.9z" fill="#6d7cc0"/>
+  <path d="M15.9 24.6h4.2a2.1 2.1 0 0 1-4.2 0z" fill="#55629c"/>
+  <path d="M17.2 6.2a.8.8 0 0 1 1.6 0v1.3h-1.6z" fill="#55629c"/>
+  <circle cx="25.8" cy="10.2" r="3" fill="#d9845e"/>
+</svg>
